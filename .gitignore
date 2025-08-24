@@ -1,0 +1,17 @@
+# env files
+*.env
+
+#ignore all files in virtual environment
+__pycache__/
+scripts/routes/__pycache__
+scripts/static/export
+
+# Applications
+*.pdf
+*.exe
+
+# Compiled Python bytecode
+*.py[cod]
+
+# Log files
+*.log

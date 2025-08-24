@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>RAG Metrics</title>
+</head>
+
+<body>
+    <h2>📊 RAG Session Log</h2>
+    <div id="log-table"></div>
+
+    <script>
+        async function loadLogs() {
+            const res = await fetch("/metrics");
+            const data = await res.json();
+
+            let html = "<table border='1'><tr><th>Time</th><th>Score</th><th>Hallucination</th><th>Tokens</th><th>Cost</th><th>Q</th></tr>";
+            data.forEach(log => {
+                html += `<tr>
+                <td>${log.timestamp}</td>
+                <td>${log.evaluation?.score}</td>
+                <td>${log.evaluation?.hallucination}</td>
+                <td>${log.tokens_total}</td>
+                <td>$${(log.cost_usd || 0).toFixed(4)}</td>
+                <td>${log.user_question}</td>
+            </tr>`;
+            });
+            html += "</table>";
+            document.getElementById("log-table").innerHTML = html;
+        }
+
+        loadLogs();
+    </script>
+</body>
+
+</html>
